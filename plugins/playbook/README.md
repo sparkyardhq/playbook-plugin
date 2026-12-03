@@ -25,17 +25,19 @@ Then, in each project you want to run with Playbook, start Claude Code and run:
 /playbook:init
 ```
 
-To start the Board session:
+When set-up is done, in the Claude desktop app, the init skill offers to create the project's Board and Developer sessions for you, named from the project's short name (for example `GD-Board` and `GD-Dev`). Say yes and each opens with its own skill and registers itself; there is nothing to type. Where Claude Code can't open sessions (a terminal), init prints two start lines instead. To start the Board session yourself:
 
 ```
-/playbook:board
+/playbook:board as GD-Board
 ```
 
 And in a second session, to start a developer:
 
 ```
-/playbook:developer
+/playbook:developer as GD-Dev
 ```
+
+(`as <name>` is optional. Without it, the skill registers under the session's own title.)
 
 ## First run: approve the program once
 

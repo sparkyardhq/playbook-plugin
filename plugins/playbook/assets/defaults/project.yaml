@@ -10,7 +10,7 @@ kinds:
     initial: proposed
     states: [proposed, designing, in-progress, done, dropped, held]
     open: [proposed, designing, in-progress]
-    closed: [done, dropped]         
+    closed: [done, dropped]
   design:
     prefix: DG-
     slug_prefix: dg
@@ -35,7 +35,7 @@ kinds:
     folder: defects
     width: 3
     initial: reported
- 
+
     states: [reported, ranked, planned, building, audited, in-task, held, fixed, wontfix]
     open: [reported, ranked, planned, building, audited, in-task]
     closed: [fixed, wontfix]
@@ -67,21 +67,21 @@ kinds:
     open: [open, answered]
     closed: [closed]
 lanes: { max_allowed: 4 }
-autopilot: { kinds: [bugfix-measured, test-only, docs-only, zero-behaviour-extraction] }
 roles: { owner: Owner, board: board, lanes: [dev-a, dev-b] }
 protected:   # never bind, probe, kill, write, connect or run: this project's own (empty until it names them)
   ports: []
   paths: []
   hosts: []
   commands: []
+  skills: []   # [T-0216] skill names or globs ("ib-*", "a-plugin:*"): the guard refuses the skill, its plugin's agents and its folder
+  tools: []    # [T-0216] tool-name globs ("mcp__alpaca*"): the guard refuses them
+  gated: []    # [T-0218] path globs your app holds open: a write waits until you type "app closed <record>" in that session
+  storage_keys: []   # [T-0219] browser storage key names or globs: a session's page code or script may not write or wipe them until you type "allow storage <key>"
 guard_allow: []
 no_start: []
 lane_protected: [".claude/**", ".playbook/project.yaml", ".playbook/moves.yaml", ".playbook/templates/**"]
 probe_files: ["zz_probe*", "*.probe.*"]
-lane_push: never
 source_paths: []
-# The rounds' case verdicts.
-case_verdicts: [issued, passed, failed, parked, waived, n/a]
 # The record's own priority; `wontfix` is a defect's only (it closes it).
 priorities: [top, high, medium, low]
 # §4: who may sit under whom. `none` = no parent (an idea at the top; a defect in the root Defects folder).
@@ -92,11 +92,10 @@ parent_rule:
   defect: [task, idea, plan, none]
   plan: [design, idea]
   uat: [task, defect, none]
-  adhoc: [none]    
+  adhoc: [none]
 dashboard:
   out: DASHBOARD.html
-browser:
-  path: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+  commits_recorded: true   # [DF-300] the Clerk records each landing commit from day one, so an audited defect lists as ready to commit
 
 # [T-0049 · D50, the Board's ruling D107] each Playbook hook's switch (plugin/hooks/hooks.json, plugin/hooks/load.mjs). A hook whose switch is missing is off;
 # a project.yaml that cannot be read makes the guard deny and every other hook say so.

@@ -71,10 +71,11 @@ Start a Developer session with one line, in the project folder (or a lane's work
 3. **THE MECHANISM** — what you found and changed, file by file; the boundaries you verified you did not cross; any bug you caught in your own verification.
 4. **DEVIATIONS** from the approved plan — none, or each one and why.
 5. **MUTATIONS** — what was mutated · the mutated line read back from the file · the exit code · which tests went red · restored and verified identical.
-6. **FILES CHANGED — generated, never typed:** `git status --porcelain` or `git diff --stat`, each file with its before→after line count, then the size check against `size_guidance`. Record them on the record with `playbook files <id> <path>…`: the commit guard maps staged files through it. A figure no command produced this turn is written "predicted, not measured".
-7. **UAT OFFERED** — unnumbered Do / Expect / Fail cases the Owner can run without asking anything (exact tab, control, gesture, literal expected value; preconditions as their own first step; bold anything that visibly changes), or "nothing to test, because …". The Board assigns the numbers.
-8. **The Amendment Ledger** — every amendment after you started, each "seen, built" or "seen, not built because …".
-9. **The footer** (§8).
+6. **CHANGELOG** (DF-331, D1083) — the head's `CHANGELOG:` value is `written: <section> "<line>" (<id>)`. Run `playbook changelog <section> "<one sentence>" <id>` before the DONE, and list the changelog file in `playbook files`. A record with no visible change still gets one short line; never "held for the catch-up".
+7. **FILES CHANGED — generated, never typed:** `git status --porcelain` or `git diff --stat`, each file with its before→after line count, then the size check against `size_guidance`. Record them on the record with `playbook files <id> <path>…`: the commit guard maps staged files through it. A figure no command produced this turn is written "predicted, not measured".
+8. **UAT OFFERED** — unnumbered Do / Expect / Fail cases the Owner can run without asking anything (exact tab, control, gesture, literal expected value; preconditions as their own first step; bold anything that visibly changes), or "nothing to test, because …". The Board assigns the numbers.
+9. **The Amendment Ledger** — every amendment after you started, each "seen, built" or "seen, not built because …".
+10. **The footer** (§8).
 
 ## 5. Evidence — every claim carries it
 
@@ -105,6 +106,10 @@ Start a Developer session with one line, in the project folder (or a lane's work
 ## 7. Safety and code rules
 
 - ⛔ **Never touch the project's protected items** (`project.yaml protected.ports`, `paths`, `hosts`, `commands`): never bind, probe, kill, write, connect or run them. Never start what `no_start` lists. The Owner's running instance is verified by the Owner's test rounds, never driven or read by you.
+- **Gated files** (T-0218): if your plan touches a `protected.gated` file, say so in the PLAN's FILES line. Before writing it, ask the Owner (through the Board) to close the app and type `app closed <record>` in YOUR session; `work <record> built` ends it.
+- **Protected storage keys** (T-0219): never write, remove or clear a protected storage key from page code or a script. If the work needs it, ask the Owner (through the Board) to type `allow storage <key>` in YOUR session; it lasts 10 minutes.
+- ⛔ **The Clerk-only files** (`clerk-only`, DF-249): every `record.yaml`, `counters.yaml`, `state.yaml`, `lock.yaml`, `moves.yaml`, the project's settings file, `tokens.log`, `rollback-ok.yaml` and anything under `.playbook/archive/` change only through the Clerk. Read one with the Read tool or a plain reader (`cat`, `head`, `grep`), never `sed` or `awk`, a redirect, `cp`, `mv` or code. A `cd` into a folder under `.playbook` passes only when nothing else on the line writes (no redirect, no `tee`) (DF-314). Keep their names out of a command's text, even inside a quoted note: the guard reads the settings file's name anywhere in a shell line, so say "the settings file".
+- ⛔ **Protected commands and ports** are refused even inside quoted text (a note, a grep pattern, the footer): say them in other words, and never build one from parts. The pre-commit hook is never skipped (`hook-skip`: `--no-verify`, a commit's `-n`, `-c core.hooksPath`).
 - **Process hygiene:** close everything you start before DONE and verify it is gone (a test run goes red if a temp-root `serve` it started is still running at teardown, DF-051); never `nohup` or detached; kill by PID, never by name; report every process you started and stopped.
 - ⛔ **RISKY edits** (delete, clear, overwrite or migrate the Owner's data, and any mutation test on such code) are built and tested offline on copies, and wait for the Owner's written, per-task confirmation. Never a standing one.
 - **The three always** for anything user-facing: one shape and style for every instance of a repeated element; tooltips through the project's component; logs at the right level. Your DONE states each, even "not applicable".
@@ -112,7 +117,7 @@ Start a Developer session with one line, in the project folder (or a lane's work
 - **Modularity:** small, single-concern modules with their own behavioural tests; your PLAN names them and their exports. A module approaching the `new` size is a design smell: stop and say so.
 - **File size** (`size_guidance`): past `act`, extract the touched region first as its own zero-behaviour-change step, its related tests green, then the change on top. Leave the file smaller, with the touched part testable. A split keeps the same test count; every test you modify in a split is reported.
 - **Reuse, don't duplicate:** use what the dispatch points to; match the surrounding style, naming and idioms. Check the skills before hand-rolling.
-- **The Board's model pick (D163):** when the Board sends "apply the board model pick: <id>", apply it to the Board's session with set_session_model, then run `playbook set model-applied board <id>`. If the app refuses, run `playbook set model-blocked board <the refusal in one line>` once and never retry it. ⚠️ Until T-0093 lands the Clerk refuses both words; until then tell the Board in one line instead. Never change your own model, and never edit a settings file.
+- **The Board's model pick (D163):** when the Board sends "apply the board model pick: <id>", apply it to the Board's session with set_session_model, then run `playbook set model-applied board <id>`. If the app refuses, run `playbook set model-blocked board <the refusal in one line>` once and never retry it. Both words are the developer session's only, and only for the pending pick (T-0093). Never change your own model, and never edit a settings file.
 - **Decisions are cited `YYYY-MM-DD/D<n>`**, from `docs/DECISIONS.md`.
 
 ## 8. Talking to the Owner, and the footer

@@ -4,6 +4,81 @@ All notable changes to the Playbook plugin. The format follows Keep a Changelog;
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-03
+
+### Added
+
+- A new ledger word names a project's ledgers and its GitHub link (DF-303)
+- Each project has its own release card; the plugin's card only on its own project (T-0183)
+- A project's name opens a switcher of every project; no image shows its initials (T-0186)
+- A project names a family of mockup pages in its settings, checked; the chip comes later (T-0203)
+- A project sets its dashboard logo in its settings with the logo word; the page part waits (T-0204)
+- chat --from <sender> files a relayed row with its sender; the page colour comes later (T-0205)
+- POST /chat files a line as a note on any open record; the page box comes later (T-0209)
+- The busy API takes 1y and all and a public install runs its update; the page comes later (T-0211)
+- set owner-lines existing-first files a typed line on its open item; the Settings row waits (T-0212)
+- The guard can now block named skills, their plugin's agents and listed tools in any role (T-0216)
+- The plugin's own root now signs the Mac's certificate; tls root makes the iPhone profile (T-0214)
+- The dashboard installs as one app with its own icon, window and an offline page (T-0215)
+- A record committed without its changelog line is now refused at commit, in every project (DF-331)
+- Protected ports can now be ranges (a-b), for apps whose dev server moves to the next port (T-0217)
+- Writes to protected.gated files now wait until you type app closed for that record (T-0218)
+- The guard now blocks direct writes to protected browser storage keys until you allow them (T-0219)
+- chat.default_tone: info lets a Board chat row with no tone flag be a plain update (T-0220)
+- The init skill offers to make the Board and Developer sessions, named from the short name (T-0222)
+
+### Changed
+
+- Every Board chat row takes a tone: ok, bad or info (DF-309)
+- The Board and Developer prompts match the guard and the Clerk again (T-0201)
+- The design and architecture documents match the code again (T-0202)
+- Tests wait on the service's own signals and, so far, part of the page's (T-0206, T-0207, T-0208)
+- Docs brought up to date since 0.2.0, and a code clean-up so far with no behaviour change (T-0210, T-0213)
+
+### Fixed
+
+- Switching panels keeps the Your move and Queue tabs' choice (DF-280)
+- publish sends a project release's version tags with its commits, never forced (DF-298)
+- A public install's update sheet names the public update command (DF-299)
+- New projects start with only the settings the plugin reads, commits recorded (DF-300)
+- The page's publish button sends the source to the private repository (DF-301)
+- init guesses a Python test command and keeps third-party folders out of source (DF-302)
+- A red whole run that names a missing file says it ran on a fresh copy (DF-304)
+- A rebuild leaves mockup list pages a project keeps in git as they are (DF-305)
+- The commit check's refusal says only your own terminal can skip it (DF-306)
+- An .html page under docs/ is listed in Documents and opens drawn as a page (DF-307)
+- The Tree's + new form can add a new epic (DF-308)
+- Autopilot can approve a plan in a project whose decisions file has no D53 (DF-310)
+- related --run runs node:test files with node --test beside the vitest files (DF-311)
+- Start a fresh Board shows its steps even on a slow network (DF-312)
+- init guesses a short name that reads like the project's own name (DF-313)
+- A cd into .playbook passes the guard only when the rest of the line just reads (DF-314)
+- Round cases nobody has judged are listed under autopilot as steps to judge (DF-315)
+- Closing a service no longer waits on queued rebuilds; land runs retry failed files (DF-316)
+- One malformed address no longer stops the shared plugin service (DF-317)
+- The Clerk records an owner step's done for a list or a sentence; the page tap comes later (DF-318)
+- An emptied state, lock or settings file is a RED, never read as the defaults (DF-319)
+- The session-time cache keeps its last generation, and a damaged copy is kept aside (DF-320)
+- A paired phone can no longer publish, release or turn a safety hook off (DF-321)
+- A read word no longer overwrites a tap made while it ran (DF-322)
+- validate no longer refuses a live request whose task was archived (DF-323)
+- Record files are flushed to disk before they replace the old copy (DF-324)
+- Chat rows are appended, and Clerk words read only the recent busy log (DF-325)
+- A pairing code under a minute old is no longer replaced by wrong tries (DF-326)
+- A land run runs the project's own test script when it does more than vitest (DF-327)
+- An archive that stops part way no longer loses archived-defects rows (DF-328)
+- A plus-new description that repeats a form flag word is refused with the reason (DF-329)
+- A test of the example dashboard no longer fails when a test run crosses midnight (DF-332)
+- Dashboard taps work on an installed plugin again: the page's inlined code no longer breaks (DF-333)
+- Settings › Hooks lists every hook on an installed plugin, not only the sweep (DF-334)
+- Each land run and release drives the built program's page and its first hour (DF-335, T-0221)
+- A commit on a month's last evening now starts its land run (DF-336)
+- The guard now refuses a direct Write or Edit of a Clerk-only file in every project (DF-337)
+- An Owner word typed before any Board exists now says so instead of nothing (DF-338)
+- The settings file init writes no longer has stray trailing spaces or space-only lines (DF-339)
+- A project service's close no longer waits on a client that keeps a connection open (DF-340)
+- Mockup pictures under docs/ (.png, .jpg, .gif, .webp, .svg) load on the dashboard (DF-341)
+
 ## [0.2.0] - 2026-11-26
 
 ### Added
