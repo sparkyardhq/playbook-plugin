@@ -4,6 +4,58 @@ All notable changes to the Playbook plugin. The format follows Keep a Changelog;
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-04
+
+### Fixed
+
+- A land run's rerun of only the failed files finds them on macOS (real-path filters) (DF-366)
+- pluginRestart's answer check sends the page's own Origin and names a refusal's reason (DF-368)
+- offmacPage's three hidden checks (both-off waits, no sideways scroll, no errors) run (DF-365)
+- What's new on All projects shows headings and a list, not raw Markdown (DF-370)
+- Only the Board's inbox listing is kept; a clear needs the lister's own listing (DF-354)
+- The guard sees paths behind variables, record folders, the Clerk lock and git resets (DF-355)
+- A record box's wake no longer files a second Owner note, so one line shows one count (DF-369)
+
+## [0.2.2] - 2026-12-04
+
+### Added
+
+- A re-run of init offers the plugin's moves a project's moves table lacks, added on a tap (T-0223)
+- new_priority: none starts new records with no priority until you set one (T-0224)
+- A re-run of init finds your own prompts in a short list of places, not only docs/prompts (T-0225)
+- A re-run of init lists your own skills that need a change and why, and rewrites none (T-0226)
+- Claude usage across every project, and 1 year and All in every usage view (T-0211)
+- A project's own family of pages is a chip on the Mockups tab, with each page's versions (T-0203)
+- A project with its own service shows its icon on its tab and as the browser tab's icon (T-0204)
+- A chat line the Board relays names its sender and has its own colour (T-0205)
+- A message box on every open item: what you write there goes on that record as your note (T-0209)
+- Settings › Your typed lines: choose where a line you type is filed (T-0212)
+
+### Changed
+
+- One Release tap runs the whole release and asks once before it goes public (DF-343)
+- The Release card shows each step of the release, stops with one sentence, and asks once (DF-343)
+- With new_priority: none, the "no priority yet" card is in Your move (T-0224)
+- The all-projects page shows summary tiles and project cards; Settings is its own page (T-0211)
+- Tests: psRace waits on the view-choice PUT's answers, not on sleeps (T-0207)
+- The plugin service's JSON answers use the one shared helper (T-0213)
+
+### Fixed
+
+- Release and Publish on another project's tab refuse plainly, naming the plugin's tab (DF-342)
+- A fix committed during a release goes into that release's changelog section (DF-345)
+- The release's push no longer stops after going public for records finished meanwhile (DF-346)
+- A release stopped by a real plugin folder no longer leaves a copy on every retry (DF-348)
+- The release's last row says what it did on this Mac and how to run the new version (DF-344)
+- An owner step's done tap on the dashboard works, for a step list or one sentence (DF-318)
+- Settings › This project › Release opens (DF-349)
+- A stopped release can be started over, so the next Release tap makes a new version (DF-347)
+- A public install's Settings shows Install, which runs the public update (DF-350)
+- A retried publish never reports published unless the version reached the public main (DF-351)
+- The release build stops when its folders are not as committed, so only tested code ships (DF-352)
+- After publish a Continue never rebuilds; the release waits for any running test run (DF-353)
+- On a phone, a record opened from the Queue or the ring no longer sits behind the tabs (T-0209)
+
 ## [0.2.1] - 2026-12-03
 
 ### Added
