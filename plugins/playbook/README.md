@@ -19,6 +19,8 @@ claude plugin marketplace add sparkyardhq/playbook-plugin
 claude plugin install playbook@playbook-plugin
 ```
 
+Moving a project that is already under way? Read [ADOPTING.md](ADOPTING.md) first: what to get ready, which level to start at, and the first week.
+
 Then, in each project you want to run with Playbook, start Claude Code and run:
 
 ```

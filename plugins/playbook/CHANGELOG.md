@@ -4,6 +4,51 @@ All notable changes to the Playbook plugin. The format follows Keep a Changelog;
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-06
+
+### Added
+
+- Adopting a project under way: a guide, /help, a level card and a synced-folder warning (T-0227)
+
+### Changed
+
+- The Playbook icon is the new Monogram: the app icons and the plugin pages' browser tab (T-0228)
+- One copy each of the pid check, the runners' Clerk call and the typed-word check (DF-364)
+
+### Fixed
+
+- The Clerk lock's release removes only its own lock; dead-lock takeovers go one at a time (DF-356)
+- A commit a hand-started whole run proved green is landed, not run again; waits are logged (DF-373)
+- The version chip's install rows name the version being installed, not the running one (DF-367)
+- The plugin's own project shows the plugin's last release and what landed since it (DF-371)
+- Only the plugin's own project adds landed-since to its release data (DF-375)
+- A test proves a release made by the Release run always goes public from that run (DF-372)
+- A written word or tap stays written when its follow-up sweep fails; the answer says so (DF-357)
+- A project with no service of its own records claude by itself; Install offers Find claude (DF-374)
+- A word is matched however it is spaced, so a phone's two-space Mac-only word is refused (DF-359)
+- The plugin service's pages refuse framing; an own-service tab opens its page instead (DF-358)
+- The plugin service's mode sync runs one pass at a time; pages never wait behind a chain (DF-360)
+- The standalone mockup server survives a bad address and answers only this Mac's names (DF-361)
+- Pairing has one route; a busy lock never stalls pages; old idle phone tokens are pruned (DF-362)
+- Two chat rows appended to one file in one write are both kept, a new month's too (DF-363)
+- The owner-step card names the record by its title, not its slug (DF-377)
+- A design's questions reach the Owner only once its numbered mockup is attached (DF-378)
+- An owner step keeps the record's go beside it; owner-step refuses a step that is only a go (DF-376)
+- The shipped Board prompt and its source match, and no changelog line looks cut (DF-386)
+- A defect's questions and an unseen mockup reach the Owner before its go (DF-384)
+- A paused record shows no question or mockup card (DF-385)
+- A defect keeps its priority or plan card first; its question shows beside it (DF-387)
+- Record text shows headings, bold, code and lists on the dashboard (DF-383)
+- release-plugin typed in another project's chat is refused, not sent to its Board (DF-390)
+- The first install is for every folder (user scope), so /playbook:init works in a new one (DF-388)
+- A family the Mockups tab can't draw is named under its chips and by check (DF-391)
+- A link inside a framed document updates the viewer's title and offers back to it (DF-389)
+- An owner step's done tap says so in the chat and no longer waits for the Board (DF-379)
+- A publish writes one chat row naming the range and the commits sent (DF-380)
+- Landed and the green land run name the --close word; a committed task left building warns (DF-381)
+- Autopilot's archive count, page-verdict line and Commit sentence no longer mislead (DF-382)
+- The late-restore page tests hold the scroll until released, not behind a 1 s timer (DF-392)
+
 ## [0.2.3] - 2026-12-04
 
 ### Fixed

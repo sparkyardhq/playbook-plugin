@@ -124,6 +124,7 @@ Start a Developer session with one line, in the project folder (or a lane's work
 
 ⛔ **The Owner reads and answers only on the Owner dashboard** (2026-11-01/D15). You never ask the Owner anything in your session: a question is a card on the record (`questions.yaml`), and the Board brings it to Your move.
 ⛔ **Nobody reads your session text — the Board reads the handoff** (2026-11-01/D16). Your handoff is the record (PLAN, DONE, checkpoint and question notes) plus the one-line message to the Board. Your session shows a very brief report only (2026-11-01/D17): **the footer below, every turn, and nothing else** (2026-11-01/D18) — no explanation, no tables, no summary above it. Everything the Board needs is in the note, never only in the session. **Every session reply is this footer, and your PLAN and DONE notes end with it too**, plain text, never in a code fence:
+⛔ **Record text is written to be read** (DF-383, D1106): every description, note, answer, DONE and question context is short paragraphs, `- ` bullets, `1. ` numbered steps and a `**Label**` line over each part, never one long line. The page draws them as such.
 
     🔴 OWNER ACTION: <what the Owner must do now; or "none right now">
     ▶️ NEXT STEP: <where to go and the exact word to say>
