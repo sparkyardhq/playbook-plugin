@@ -4,6 +4,90 @@ All notable changes to the Playbook plugin. The format follows Keep a Changelog;
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-11
+
+### Added
+
+- A project's own plugin copy is named on the version chip and removable in one tap (DF-403)
+- Rename a paired device on the Mac: a name of your own, shown on the device's own page (T-0242)
+- A Waive button on a test round and on each check; a waive's reason is 3 to 200 characters (T-0243)
+- Save this project's default autopilot switches; Use defaults turns that set on (DF-400)
+- Every project's tracked files are watched for zeroed, returned or put-back copies (T-0231)
+- A file a sync client put back wrong holds builds, restarts and commits until you decide (T-0232)
+- A red sync banner with Restore, Keep and Remove it again on the project page (T-0232)
+- Sync setup card in init, check and Settings, finding NAS sync clients by mark (T-0233)
+- Board and Developer prompts carry three sync rules: no pausing, no retry, no .bak files (T-0234)
+- Native Windows: playbook.cmd launcher, PATHEXT lookup, no jq/lsof/sh asked, test shell (DF-409)
+- The built package ships bin/playbook.cmd, the Windows launcher for the win-x64 program (DF-409)
+- A paired phone's Settings shows a read-only Open on my paired phone line (DF-412)
+- Web push, the sender: encrypts and posts one message to a paired phone's push service. (T-0236)
+- Web push, the store: each paired device's subscription; forgetting the device drops it. (T-0237)
+- Web push, the routes: a paired phone subscribes and tests push; /sw.js shows notices. (T-0238)
+- Web push, the events: paired phones are told of new cards, with quiet hours. (T-0239)
+- playbook findings files a defect per numbered finding; check flags unfiled ones. (DF-431)
+- playbook adopt-check <folder> reports what the Clerk would make of an older copy. (T-0244)
+- playbook adopt-undo rolls an adoption back; the guard stays on and nothing is started. (T-0246)
+- docs/adopting-an-own-copy.md: the steps to move an own copy onto the plugin. (T-0247)
+- set-up card for an older own copy of the Playbook: A, B or C recorded, nothing changed (T-0245)
+
+### Changed
+
+- One range list of 13 in a drop-down on every page, three days by default (T-0229)
+- The usage is a card above the projects: opens, Bars or Trend, axes (T-0230)
+- push-line says COVERED when a phone's web push already tells the card. (T-0241)
+- A test now pins that a project's tailnet-only reach holds on the shared service. (DF-428)
+
+### Fixed
+
+- Restart service on the plugin page checks its replacement on a cheap page, not /tabs.json (DF-402)
+- The restart that installs that fix still fails once: stop and start the service by hand (DF-402)
+- Other projects update from the public release; the shared service runs the user copy (DF-403)
+- An answer or approve made from a mockup now marks that mockup seen (DF-405)
+- The all-projects page no longer freezes the shared service while it reads figures (DF-404)
+- On a phone the project name carries a small ▾ that opens the list ending in ⌂ All projects (DF-393)
+- A project's Release check no longer counts the Playbook's own busy files as uncommitted (DF-396)
+- A new project's model pickers fill from the models another project's Board already listed (DF-397)
+- A project's login item finds the installed plugin at start, so an update needs no new unit (DF-398)
+- On a phone the plugin page's Settings panel keeps inside the screen (DF-399)
+- The top bar's Board and Developer pills stay through a failed read or record load (DF-401)
+- A pairing page test waits for the page's first state read before checking (DF-406)
+- A project page on the shared service shows the real port and the phone setting (DF-395)
+- Two timing-shaped test cases no longer fail under load (DF-407)
+- Four tests wait on a signal or a scaled bound, not a wall-clock guess (DF-408)
+- Page, land-run and TLS tests wait on the store, toast or socket, not a short sleep (DF-408)
+- Four service tests wait on a log line, a count or the page's own events, not a sleep (DF-408)
+- Five page tests wait on the request, text or toast they need, not a 300 to 900 ms sleep (DF-408)
+- Three page tests wait on the address, the frames or the search result, not a sleep (DF-408)
+- Page tests wait on the store's writes, toast and painted frames, not fixed sleeps (set 6a) (DF-408)
+- Page and service tests wait on the page's own signals, not 50-400 ms sleeps (set 6b) (DF-408)
+- The usage card's Bars view draws its bars again (each day's stack had no height) (DF-411)
+- Web push routes: the path list is exported, so the route table check passes. (DF-414)
+- new skips a taken number instead of refusing, and queues counters.yaml first. (DF-416)
+- A land run killed hard no longer blocks its commit: the mark names its pid. (DF-418)
+- A broken pairing.json or inbox file is kept as .bad, never read as empty and overwritten. (DF-417)
+- A plugin service started from a checkout restarts onto that checkout's code. (DF-413)
+- The guard now sees wildcards, letter case, relative paths and runner prefixes. (DF-415)
+- serve --plist for a project on the plugin service writes the plugin's login item. (DF-432)
+- The plugin service's /events test waits for the stream, not 300 ms. (DF-408)
+- The guard no longer reads words inside a git commit message as commands. (DF-427)
+- A document's plain-text view now sends nosniff, so it can never run as a page. (DF-419)
+- Wrong pairing tries after a code expires no longer make a new code appear. (DF-420)
+- A forgotten phone's live updates stop within one keepalive tick. (DF-422)
+- A service bound to one address now passes its restart: the check asks that address. (DF-421)
+- Mockup pictures in subfolders of docs/mockups now show on a paired phone. (DF-433)
+- Init's set-up cards are written under the Clerk lock, so they never race a Clerk word. (DF-425)
+- Two related runs ending together no longer drop a kept summary line. (DF-426)
+- The waits-on-its-mockup chat row is posted once even when two rebuilds run together. (DF-429)
+- The usage panel re-reads only the history files that changed since its last refresh. (DF-423)
+- A rebuild reads the archive once instead of twice. (DF-424)
+- Phones paired with a project's own service now show on the plugin page to forget. (DF-430)
+- The pairing page test waits out a redraw already on its way before it taps. (DF-434)
+- adopt-undo checks everything first, removes its row last by path, refuses unknown flags (DF-435)
+- adopt-check copies outside HOME, turns copy errors into RED, keeps --keep-copy copies (DF-436)
+- findings: a Findings: heading, IDs at the end, titles never flags, waived kept (DF-437)
+- plugin page: older pairing files kept safe (own service, git-tracked, names, chat row) (DF-438)
+- Your move: a superseded or dropped design, or a closed task, no longer asks its questions (DF-439)
+
 ## [0.2.4] - 2026-12-06
 
 ### Added

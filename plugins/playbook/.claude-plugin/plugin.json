@@ -1,6 +1,6 @@
 {
   "name": "playbook",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "The Playbook: a project's records, its Clerk, and its local dashboard for a Board and its developers.",
   "author": {
     "name": "SparkYard"
