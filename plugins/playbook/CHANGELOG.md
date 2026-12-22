@@ -4,6 +4,91 @@ All notable changes to the Playbook plugin. The format follows Keep a Changelog;
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-22
+
+### Added
+
+- Your messages from the Claude Duet main chat become request cards, tagged Duet (T-0249)
+- A paired phone turns notifications on in its own Settings › Notifications (T-0240)
+- Once a day, items that stopped moving are listed for whoever moves them next (T-0254)
+- An A icon in the top bar and on each project card shows if autopilot is on (T-0255)
+- All mockups share one look, kept current; your own style goes in mockup.local.css (T-0252)
+- Your steps as tick boxes: ticks survive a reload, done waits for every box (T-0264)
+- Plugin settings: a pairing QR popup, Forget all and the whole changelog (T-0265)
+
+### Changed
+
+- A note command built from a shell variable is refused, with how to write it (DF-445)
+- The status bar shows how many changelog lines are missing, not the whole list (DF-447)
+- A refused command no longer stops autopilot; three in 30 minutes pause it a while (T-0251, DF-460)
+- The all-projects usage card fits the screen and never scrolls sideways (T-0253)
+
+### Fixed
+
+- The record check sums up old file headers in one line, not one per record (DF-440)
+- Answering several set-up cards at once now turns on every hook you chose (DF-446)
+- A bracket or special character in a command no longer breaks the guard (DF-442, DF-461)
+- The page rebuilds less often, and a tap repeated within 10 seconds counts once (DF-450)
+- Large projects: pages and rebuilds are faster, as unchanged records are reused (DF-449)
+- Every request to you in the status bar must name its card, after a semicolon too (DF-444)
+- A tap waits while the records are busy, instead of failing after 3 seconds (DF-451)
+- Many open dashboard tabs no longer block each other from loading (DF-457)
+- A mockup or all-projects page in a hidden tab rests, and catches up when shown (DF-457)
+- Autopilot waits with a commit whose file is still in use by other work (DF-458)
+- The "developer is idle" notice no longer counts paused work or running tests (DF-453)
+- Set-up offers a missing standard step, also when your project has its own word (DF-459)
+- A question card must show its options table; a mockup without one gets a warning (DF-441)
+- Choosing the standard page on the set-up card now works, and drops an old copy (DF-443)
+- The status bar folds its long parts behind more, on every screen width (DF-447)
+- If the Board asks you something in its reply without a card, it must add the card (DF-444)
+- The model pickers are no longer empty in a new project (DF-462)
+- In a narrow window the tabs are one row, and links no longer land under them (DF-449)
+- A dashboard in a hidden tab rests, and catches up when shown (DF-464)
+- A test step's pass and fail menu also offers waive, with a box for the reason (DF-448)
+- The Mockups tab also shows pages with no date in their file name (DF-452)
+- The Board row counts the work in progress and lists it under show all (DF-463)
+- A tap shows at once; one that was not saved is given back, and typing is kept (DF-450)
+- Five wrong pairing codes cancel the code; only a tap makes a new one (DF-465)
+- On the 1st, the chat still shows last month's lines, not an empty page (DF-465)
+- A release is dated with your local day (DF-465)
+- A device on a 100.x address is trusted only when it comes through Tailscale (DF-465)
+- Two services pairing devices at once can no longer overwrite each other (DF-465)
+- A request that is too large is cut off at once (DF-465)
+- Pressing Wake the Board twice sends one wake (DF-465, DF-466)
+- When a session waits for words only you may type, a card in Your move says so (DF-473)
+- Settings says why the Board was not woken; a stopped autopilot restarts by itself (DF-474)
+- Naming a protected port in a note or a search is allowed; connecting to it is not (DF-468)
+- Save as defaults also remembers the Archive switch, and Use defaults restores it (DF-477)
+- Naming a protected script or folder in a note or a search is allowed (DF-470)
+- The queue's Open filter lists only work still to do; done work waits under Waiting to land (DF-475)
+- A mockup you have seen changes only as a new revision, so you can compare (DF-476)
+- The guard follows a folder change through a variable; if unsure, only reads pass (DF-469)
+- A mockup page no longer shows a missing-file error for mockup.local.css (DF-484)
+- The daily check for stopped work leaves out work that waits for a release (DF-478)
+- A chat line or test evidence waits while the records are busy; it is not lost (DF-478)
+- The A icon counts the switches that will come back after a pause (DF-478)
+- A slow project keeps its own dashboard; the shared one no longer takes it over (DF-486)
+- A file name that contains a protected word is no longer refused as the command (DF-471)
+- A test step for you must give the full playbook path, so it runs in your Terminal (DF-472)
+- If a check does not finish in time, the action is refused, not let through (DF-480)
+- The page shows a tap's result in a few seconds, not after a 10-second wait (DF-482)
+- Finished work closes by itself once its tests pass and nothing is left to build (DF-483)
+- The guard also checks the folder a line stays in when a cd before it fails (DF-485)
+- The guard reads a script handed to a shell, such as bash -c or eval (DF-487)
+- related --run in a Developer's own copy tests that copy, not the main project's folder (DF-488)
+- A step only you can do stays in Your move when its record is on hold (DF-481)
+- a computer with no program no longer refuses every action; a broken guard names a way out (DF-492)
+- audit findings 8 and 9: one way to read a time stamp, and eleven unused exports gone (DF-479)
+- the mockup page test compares mockup numbers as numbers, so 100 and up sort right (DF-505)
+- a Developer's test line naming two logs is no longer refused as not pasted (DF-489)
+- With https on, the service no longer also answers on plain http (DF-181)
+- Rounds held for a release are tested on the shared dashboard (DF-410)
+- A page test waits for a redraw on its way before it taps (DF-434)
+- The Claude Duet rule is in the prompts' source files too, so a release keeps it (DF-467)
+- The guides, the README and the changelog say what this version does, in plain words (DF-491)
+- The 0.2.5 part of this changelog is again exactly as it shipped (DF-507)
+- The 0.2.6 public publish is no longer refused over the contact field's example address (DF-509)
+
 ## [0.2.5] - 2026-12-11
 
 ### Added

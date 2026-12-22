@@ -1,7 +1,9 @@
 #!/bin/sh
 # [T-0144 step 2b · D801] THE INSTALLED PLUGIN'S LAUNCHER (bin/playbook in the package; written by build/build.mjs, never shipped from source).
 # It runs THIS plugin version's program from the plugin home: <PLAYBOOK_HOME, else ~/.playbook>/runtime/<plugin.json version>/playbook-<os>-<arch>,
-# naming the plugin folder in PLAYBOOK_PLUGIN_ROOT. A missing program is said in one line: exit 2 for a word; for `run-hook` exit 0 (a hook must not
+# naming the plugin folder in PLAYBOOK_PLUGIN_ROOT. [DF-492] On a computer no program is built for, a hook exits 0 too (a PreToolUse hook's exit 2 refuses every action, in every
+# folder), and a session start in a Playbook project says once that nothing is protected; a word stays RED, exit 2.
+# A missing program is said in one line: exit 2 for a word; for `run-hook` exit 0 (a hook must not
 # block every tool while the program is not there yet). [DF-201 · D801 · AH-168 #7]
 # The one exception, fail closed: `run-hook guard` in a project whose project.yaml turns the guard on (or cannot be read) denies every tool but the read-only
 # ones, so a missing program never lets an unchecked write, command or browser call through.
@@ -20,7 +22,12 @@ case "${PLAYBOOK_UNAME:-$(uname -s)-$(uname -m)}" in
   Darwin-x86_64) T=darwin-x64 ;;
   Linux-x86_64) T=linux-x64 ;;
   MINGW*-x86_64|MSYS*-x86_64|CYGWIN*-x86_64) T=win-x64.exe ;;
-  *) echo "RED unsupported-platform -: the Playbook has no program for $(uname -s) $(uname -m)" >&2; exit 2 ;;
+  *) echo "RED unsupported-platform -: the Playbook has no program for $(uname -s) $(uname -m)" >&2
+    [ "$1" = run-hook ] || exit 2
+    if [ "$2" = briefing ] && [ -e "${CLAUDE_PROJECT_DIR:-$PWD}/.playbook/project.yaml" ] && grep -Eq '"hook_event_name"[[:space:]]*:[[:space:]]*"SessionStart"'; then
+      printf '{"systemMessage":"⛔ Playbook: it has no program for this computer (%s %s), so it does not protect this project here: no action is checked"}\n' "$(uname -s)" "$(uname -m)"
+    fi
+    exit 0 ;;
 esac
 EXE="${PLAYBOOK_HOME:-$HOME/.playbook}/runtime/$VERSION/playbook-$T"
 WHY=""

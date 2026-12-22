@@ -1,3 +1,4 @@
+/* Playbook shared mockup look: the plugin's copy, refreshed by every rebuild. Put this project's own rules in mockup.local.css, never here. */
 /* Shared styles for the Playbook mockups — copied 2026-11-01 from GamaDash docs/mockups/mockup.css (the mockup system E7 ships).
    The mockups were first drawn inside the Claude chat, which supplies these
    variables and base styles; this file stands in for it so each page renders
@@ -94,3 +95,15 @@ svg .th { fill: var(--text-primary); font-size: 14px; font-weight: 500; }
 .mk-act.mk-untested { background: var(--bg-danger); color: var(--text-danger); border: 1px solid var(--border-danger); }
 .mk-act.mk-idea { background: var(--bg-accent); color: var(--text-accent); border: 1px solid var(--border-accent); }
 .mk-act.mk-template { background: var(--num-bg); color: var(--num-fg); }
+/* [T-0252 · I-095 D1217 · mockup 97] THE SHARED PARTS the pages carried inline: the question table (.qt, its recommended row), the decision line, a step tag and a summary table.
+   The values are the inline ones, so a page that keeps its own copy draws the same; a page's own rules come later and win. */
+.qt { border-collapse: collapse; font-size: 12.5px; max-width: 900px; margin: 6px 0 4px; }
+.qt th, .qt td { border: 0.5px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; color: var(--text-primary); }
+.qt th { color: var(--text-secondary); font-weight: 600; }
+.qt td:first-child { white-space: nowrap; }
+.qt tr.rec td { background: var(--bg-accent); }
+.ann { font-size: 13px; color: var(--text-secondary); margin: 6px 0 0; }
+.tag { display: inline-block; background: var(--num-bg); color: var(--num-fg); border-radius: 50%; width: 1.5em; height: 1.5em; text-align: center; font-size: .8rem; margin-right: 6px; }
+.sum { border-collapse: collapse; font-size: .85rem; margin: 8px 0; }
+.sum td, .sum th { border: 1px solid var(--border); padding: 4px 8px; text-align: left; vertical-align: top; }
+.sum th { background: var(--surface-2); }

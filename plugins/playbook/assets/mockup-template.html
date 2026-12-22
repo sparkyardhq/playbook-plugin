@@ -2,13 +2,23 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playbook mockup: {{title}}</title>
 <meta name="mockup-number" content="{{number}}"><meta name="mockup-status" content="proposal"><meta name="mockup-record" content="{{record}}"><meta name="mockup-rev" content="1">
-<link rel="stylesheet" href="mockup.css"></head>
+<link rel="stylesheet" href="mockup.css"><link rel="stylesheet" href="mockup.local.css"></head>
 <body>
 <header class="mk-head"><a href="index.html" title="Back to the list of Playbook mockups">← All Playbook mockups</a>
 <div class="mk-title"><span class="mk-num">{{number}}</span> {{title}}</div>
 <p class="mk-meta">Proposed {{date}} · <b>rev 1</b> · Records: {{record}} · <span class="mk-status">Proposal</span></p>
 <p class="mk-note">Your words: </p></header>
-<main>
+<main class="mk-body">
+<section>
 <h2>{{title}}</h2>
+</section>
+<section>
+<h2>The question, with its options</h2>
+<h3>Q1. </h3>
+<table class="qt"><tr><th>Option</th><th>Risk</th><th>Impact</th><th>Cost</th><th>Downstream</th><th>Design alignment</th><th>Recommendation and why</th></tr>
+<tr class="rec"><td>A</td><td></td><td></td><td></td><td></td><td></td><td>Recommended: </td></tr>
+<tr><td>B</td><td></td><td></td><td></td><td></td><td></td><td></td></tr></table>
+<p class="ann">Decision: open</p>
+</section>
 </main>
 </body></html>
