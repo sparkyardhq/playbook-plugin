@@ -62,6 +62,7 @@ Start from what is open. Closed history stays in git.
 - Type the words a card names, in the session it names: Your move holds everything that waits for you, typed words included, and no tap stands in for them.
 - Release, install and publish, by their taps (each asks once).
 - Turn autopilot and the hooks on, in Settings; after a pause, Turn on now or Keep it off on its card.
+- Switch the Playbook off, remove it, or change its installed files: in your own Terminal; a session is refused. The guard alone can also be turned off by your tap in Settings. This closes the plain ways, not a command built to hide what it changes.
 
 **What to expect:**
 
@@ -89,7 +90,7 @@ The long form of step 1, from the first project that moved. Each step caught som
 5. Run your test command on a detached copy of the last commit with no untracked data, and fix it until it is green there.
 6. Test your protected list against the guard before choosing it. A protected port refuses any command that connects to it and any browser tab that opens it on your computer; a note or a search may name it. Make restarts a script with its own idle check, so the raw stop and start commands can be protected.
 7. Move inline scripts out of pages under `docs/` into same-origin `.js` files: those pages run no inline script.
-8. Move your own rules from a kept `mockup.css` to `mockup.local.css`, on colour tokens (`check` is red on a fixed colour), and delete the old file once: the next rebuild writes the plugin's own, and keeps it current. Keep it light-only if old pages carry their own light boxes.
+8. Move your own rules from a kept `mockup.css` to `mockup.local.css`, on colour tokens (`check` is red on a fixed colour), and delete the old file once: the next rebuild writes the plugin's own, and keeps it current. A rebuild also keeps `_template.html` current, unless it is your own copy. Keep it light-only if old pages carry their own light boxes.
 9. Convert old mockups with a script you can run twice: a dry run on a throwaway copy first, whole numbers for decimal ones, `.revN` for copies, every link re-aimed before the rename.
 10. Keep documents your app reads by name outside `docs/mockups/`; that folder holds only mockups.
 11. Untrack `docs/mockups/index.html` and `all.html` if you track them: set-up writes them.

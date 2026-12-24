@@ -59,6 +59,8 @@ At any time, update by hand:
 claude plugin update playbook@playbook-plugin
 ```
 
+After the update, start a new Claude Code session. The dashboard restarts on the new version by itself, within about a minute.
+
 ## If every action is refused
 
 Playbook checks each action before it runs. If the check itself is broken, every action is refused, reads too, with a line that starts "⛔ guard:". Your sessions can't repair that, so you do it, in your own terminal:
@@ -77,7 +79,7 @@ One dashboard serves every project on your computer, one tab each. Pair a phone 
 
 ## What it sends
 
-Playbook itself sends nothing about your project from your computer unless you turn on something that does: phone notifications (the project's name, a record's number and a short line, encrypted for your phone), the claude.ai status copy, or publishing. Your Claude sessions talk to Anthropic as they always do. The first time Playbook runs, it downloads its program for your platform from this repository's Releases, once, and checks it against the checksum list that comes with the plugin. It also asks this repository, once a day, which version is the latest. Those requests carry no project, name or file. The dashboard page also loads its fonts from Google.
+Playbook itself sends nothing about your project from your computer unless you turn on something that does: phone notifications (the project's name, a record's number and a short line, encrypted for your phone), the claude.ai status copy, or publishing. Your Claude sessions talk to Anthropic as they always do. The first time Playbook runs, it downloads its program for your platform from this repository's Releases, once, and checks it against the checksum list that comes with the plugin. It also asks this repository, once a day, which version is the latest. Those requests carry no project, name or file.
 
 ## Changes
 
